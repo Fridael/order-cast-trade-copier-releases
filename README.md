@@ -18,18 +18,13 @@ The shared protocol is designed for MT4→MT4, MT4→MT5, MT5→MT4, and MT5→M
 
 ## How it works
 
-**Diagram 1. Conceptual flow created for this README, not a product screenshot.**
+![OrderCast flow: Master sends selected trades through MetaTrader common files to Slave terminals](assets/ordercast-flow.svg)
 
-```mermaid
-flowchart TB
-    M["Master<br/>MT4 or MT5"]
-    F["Common files<br/>same Windows host"]
-    S["Slave terminals<br/>MT4 or MT5"]
-    A["Receiving accounts"]
-    M --> F --> S --> A
-```
+*Diagram 1. Local trade flow. Designed for this README; not a product screenshot.*
 
-The Master writes selected trades to MetaTrader's common files. Each Slave reads them, applies its own lot and symbol settings, and sends the resulting orders to its receiving account. Use **one active Master per channel**. Give that Master and its Slaves the same `ChannelName` and compatible builds. The number of allowed Slaves depends on the distributed build and license configuration. Slave mapping files link source trades to copied orders; keep those files while copied orders remain open.
+The Master writes selected trades to MetaTrader's common files. Each Slave reads them, applies its own lot and symbol settings, and sends orders to its receiving account.
+
+Use **one active Master per channel**. Set the same `ChannelName` and compatible builds on its Slaves. The permitted number of Slaves depends on the build and license. Keep Slave mapping files while copied orders are open.
 
 ## Requirements
 
