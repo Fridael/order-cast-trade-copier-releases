@@ -21,15 +21,15 @@ The shared protocol is designed for MT4→MT4, MT4→MT5, MT5→MT4, and MT5→M
 **Diagram 1. Conceptual flow created for this README, not a product screenshot.**
 
 ```mermaid
-flowchart LR
-    M[Master terminal<br/>MT4 or MT5] -->|selected trades| F[MetaTrader common files<br/>same Windows host]
-    F --> S1[Slave terminal<br/>MT4 or MT5]
-    F --> S2[Other Slave terminals]
-    S1 -->|lot and symbol settings| A1[Receiving account]
-    S2 -->|individual settings| A2[Receiving accounts]
+flowchart TB
+    M["Master<br/>MT4 or MT5"]
+    F["Common files<br/>same Windows host"]
+    S["Slave terminals<br/>MT4 or MT5"]
+    A["Receiving accounts"]
+    M --> F --> S --> A
 ```
 
-Use **one active Master per channel**. Give that Master and its Slaves the same `ChannelName` and compatible builds. The number of allowed Slaves depends on the distributed build and license configuration. Slave mapping files link source trades to copied orders; keep those files while copied orders remain open.
+The Master writes selected trades to MetaTrader's common files. Each Slave reads them, applies its own lot and symbol settings, and sends the resulting orders to its receiving account. Use **one active Master per channel**. Give that Master and its Slaves the same `ChannelName` and compatible builds. The number of allowed Slaves depends on the distributed build and license configuration. Slave mapping files link source trades to copied orders; keep those files while copied orders remain open.
 
 ## Requirements
 
