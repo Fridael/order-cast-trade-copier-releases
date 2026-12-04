@@ -18,7 +18,7 @@ The shared protocol is designed for MT4→MT4, MT4→MT5, MT5→MT4, and MT5→M
 
 ## How it works
 
-![OrderCast flow: Master sends selected trades through MetaTrader common files to Slave terminals](assets/ordercast-flow.svg)
+![OrderCast flow: Master sends selected trades through MetaTrader common files to Slave terminals](ordercast-flow.svg)
 
 *Diagram 1. Local trade flow. Designed for this README; not a product screenshot.*
 
